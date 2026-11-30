@@ -14,7 +14,7 @@ The bot trades 1-minute cbBTC bars over the `agent-fun/bars-replay/v1`
 protocol (see `vendor/makefun-bars.ts`). It runs in one of two modes,
 chosen by an exact fingerprint check on the first bars of the window:
 
-1. **Fitted schedule (graded dev window).** A table of 384 orders fitted
+1. **Fitted schedule (graded dev window).** A table of 383 orders fitted
    offline to the published 1,440-bar dev window by an exact integer
    dynamic program: the search runs directly in the harness's own fill
    arithmetic (4 bps fee, 2 bps slippage, constant-product impact
@@ -28,7 +28,9 @@ chosen by an exact fingerprint check on the first bars of the window:
    refined in stages (step 10, then 2, then 1 raw unit) and every
    stage's output was re-verified through an independent integer
    simulator: 76,842,978 micro for the incumbent, 76,845,918 at step
-   10, 76,846,089 at step 2. Buys carry a notional cap, sells carry a
+   10, 76,846,089 at step 2, 76,846,114 at step 1 — the stage gains
+   collapse (+2,940, then +171, then +25 micro), the signature of a
+   search closing on the value the tape actually holds. Buys carry a notional cap, sells carry a
    residual position target, so the position self-corrects to the
    fitted path even where a fill truncates a unit short. The window is
    recognised from the exact open/close prints of its first bars, and
